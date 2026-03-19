@@ -1,0 +1,42 @@
+export const DATA_POINTS = [
+  {
+    key: 'availableToTransfer',
+    label: 'Available to Transfer',
+    formula: 'MIN(Base Calc, Cash BP)',
+    visible: true,
+    visibleTo: 'All account types',
+    accountTypes: ['CASH', 'MARGIN', 'TFSA'],
+  },
+  {
+    key: 'availableToTransferToday',
+    label: 'Available to Transfer Today',
+    formula: 'Buying Power - Unsettled Cash',
+    visible: false,
+    visibleTo: 'Hidden (ETA validation only)',
+    accountTypes: ['CASH', 'MARGIN', 'TFSA'],
+  },
+  {
+    key: 'availWithoutInterest',
+    label: 'Avail. without Interest',
+    formula: 'Fully settled cash (excludes unsettled)',
+    visible: true,
+    visibleTo: 'Margin only (single-currency view)',
+    accountTypes: ['MARGIN'],
+  },
+  {
+    key: 'cashBalance',
+    label: 'Cash Balance',
+    formula: 'Settled Cash + Unsettled Cash',
+    visible: false,
+    visibleTo: 'Hidden (scenario logic only, Margin)',
+    accountTypes: ['MARGIN'],
+  },
+  {
+    key: 'unsettledCash',
+    label: 'Unsettled Cash',
+    formula: 'Cash from recent trades not yet settled',
+    visible: false,
+    visibleTo: 'Hidden (validation only)',
+    accountTypes: ['CASH', 'MARGIN', 'TFSA'],
+  },
+];
